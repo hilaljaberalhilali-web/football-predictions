@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توقعات مباريات كرة القدم</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #1e3c72; }
+        .match-card { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+        input[type="text"], input[type="number"] { padding: 5px; width: 50px; text-align: center; }
+        button { background: #28a745; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #1e3c72; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>مجموعة توقعات كرة القدم</h1>
+    
+    <h2>مباريات اليوم (الخمس مواجهات)</h2>
+    <div id="matches-container">
+        <!-- المباراة الأولى -->
+        <div class="match-card">
+            <span>ريال مدريد ضد برشلونة</span>
+            <div>
+                <input type="number" placeholder="0" id="m1_t1"> - <input type="number" placeholder="0" id="m1_t2">
+            </div>
+            <button onclick="savePrediction('ريال مدريد vs برشلونة')">إرسال التوقع</button>
+        </div>
+    </div>
+
+    <h2>جدول ترتيب الأعضاء والنقاط</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>المركز</th>
+                <th>اسم العضو</th>
+                <th>النقاط</th>
+            </tr>
+        </thead>
+        <tbody id="leaderboard">
+            <tr>
+                <td>1</td>
+                <td>أحمد (مثال)</td>
+                <td>12</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>محمد (مثال)</td>
+                <td>9</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function savePrediction(matchName) {
+        alert("تم حفظ توقعك بنجاح للمباراة: " + matchName);
+    }
+</script>
+
+</body>
+</html>
