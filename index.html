@@ -1,181 +1,332 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>توقعات كرة القدم</title>
+<title>توقعات كرة القدم</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            font-family: Tahoma, Arial, sans-serif;
-            background: #eef2f7;
-            color: #222;
-        }
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #eef2f7;
+    color: #222;
+    transition: .3s;
+}
 
-        header {
-            background: linear-gradient(135deg, #0b3d91, #1769d1);
-            color: white;
-            padding: 25px 15px;
-            text-align: center;
-        }
+header {
+    background: linear-gradient(135deg, #062b6f, #1769d1);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
 
-        header h1 {
-            margin: 0;
-            font-size: 26px;
-        }
+header h1 {
+    margin: 0;
+    font-size: 27px;
+}
 
-        header p {
-            margin: 8px 0 0;
-            opacity: .9;
-        }
+header p {
+    margin: 8px 0 0;
+    opacity: .9;
+}
 
-        .container {
-            width: 95%;
-            max-width: 850px;
-            margin: 20px auto;
-        }
+.top-bar {
+    width: 95%;
+    max-width: 850px;
+    margin: 18px auto;
+    display: flex;
+    gap: 10px;
+}
 
-        .section-title {
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.08);
-        }
+.search {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    font-size: 15px;
+    outline: none;
+}
 
-        .section-title h2 {
-            margin: 0;
-            color: #0b3d91;
-            font-size: 20px;
-        }
+.dark-btn {
+    border: none;
+    background: #111827;
+    color: white;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-size: 20px;
+}
 
-        .match-card {
-            background: white;
-            border-radius: 15px;
-            padding: 18px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
-        }
+.container {
+    width: 95%;
+    max-width: 850px;
+    margin: 20px auto;
+}
 
-        .league {
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
+.section-title {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
 
-        .teams {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-align: center;
-            gap: 10px;
-        }
+.section-title h2 {
+    margin: 0;
+    color: #0b3d91;
+    font-size: 20px;
+}
 
-        .team {
-            width: 35%;
-            font-weight: bold;
-            font-size: 16px;
-        }
+.match-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
 
-        .team-icon {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            background: #f0f3f8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 8px;
-            font-size: 25px;
-        }
+.league {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
 
-        .vs {
-            color: #777;
-            font-weight: bold;
-        }
+.match-time {
+    text-align: center;
+    background: #eef5ff;
+    color: #0b3d91;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
 
-        .score-box {
-            margin-top: 18px;
-            text-align: center;
-        }
+.teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 10px;
+}
 
-        .score-box input {
-            width: 55px;
-            height: 45px;
-            border: 2px solid #d8dee8;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-        }
+.team {
+    width: 35%;
+    font-weight: bold;
+    font-size: 16px;
+}
 
-        .score-box span {
-            margin: 0 8px;
-            font-weight: bold;
-        }
+.team-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #f0f3f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 27px;
+}
 
-        .predict-btn {
-            width: 100%;
-            margin-top: 15px;
-            padding: 12px;
-            border: none;
-            border-radius: 9px;
-            background: #0b3d91;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.vs {
+    color: #777;
+    font-weight: bold;
+}
 
-        .predict-btn:hover {
-            background: #082d6b;
-        }
+.probabilities {
+    display: flex;
+    gap: 7px;
+    margin-top: 18px;
+}
 
-        .message {
-            margin-top: 12px;
-            text-align: center;
-            color: #16803c;
-            font-weight: bold;
-        }
+.probability {
+    flex: 1;
+    text-align: center;
+    padding: 9px 3px;
+    border-radius: 8px;
+    background: #f4f6f9;
+    font-size: 12px;
+}
 
-        .leaderboard {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,.08);
-            margin-bottom: 30px;
-        }
+.probability strong {
+    display: block;
+    font-size: 15px;
+    color: #0b3d91;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+.score-box {
+    margin-top: 18px;
+    text-align: center;
+}
 
-        th {
-            background: #0b3d91;
-            color: white;
-            padding: 13px;
-        }
+.score-box input {
+    width: 58px;
+    height: 48px;
+    border: 2px solid #d8dee8;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    outline: none;
+}
 
-        td {
-            padding: 13px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-        }
+.score-box input:focus {
+    border-color: #1769d1;
+}
 
-        footer {
-            text-align: center;
-            color: #777;
-            padding: 20px;
-            font-size: 13px;
-        }
-    </style>
+.score-box span {
+    margin: 0 8px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.predict-btn,
+.smart-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.predict-btn {
+    background: #0b3d91;
+}
+
+.smart-btn {
+    background: #16803c;
+}
+
+.predict-btn:active,
+.smart-btn:active {
+    transform: scale(.98);
+}
+
+.message {
+    margin-top: 12px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.saved {
+    background: #e8f7ed;
+    color: #16803c;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.leaderboard {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0b3d91;
+    color: white;
+    padding: 13px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* الوضع الليلي */
+
+body.dark {
+    background: #111827;
+    color: #eee;
+}
+
+body.dark .section-title,
+body.dark .match-card,
+body.dark .leaderboard,
+body.dark .search {
+    background: #1f2937;
+    color: #eee;
+}
+
+body.dark .section-title h2 {
+    color: #60a5fa;
+}
+
+body.dark .league,
+body.dark .vs,
+body.dark footer {
+    color: #aaa;
+}
+
+body.dark .team-icon,
+body.dark .probability,
+body.dark .match-time {
+    background: #374151;
+}
+
+body.dark .score-box input {
+    background: #111827;
+    color: white;
+    border-color: #4b5563;
+}
+
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .team {
+        font-size: 14px;
+    }
+
+    .team-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 23px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+}
+</style>
 </head>
 
 <body>
@@ -184,6 +335,20 @@
     <h1>⚽ توقعات كرة القدم</h1>
     <p>توقع نتائج مبارياتك المفضلة</p>
 </header>
+
+<div class="top-bar">
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔍 ابحث عن فريق..."
+        oninput="searchMatches()"
+    >
+
+    <button class="dark-btn" onclick="toggleDarkMode()">🌙</button>
+
+</div>
 
 <div class="container">
 
@@ -194,17 +359,27 @@
     <div id="matches-container">
 
         <!-- المباراة الأولى -->
-        <div class="match-card">
+
+        <div class="match-card" data-teams="ريال مدريد برشلونة">
 
             <div class="league">
-                🏆 مباراة تجريبية
+                🏆 الدوري الإسباني
+            </div>
+
+            <div class="match-time">
+                🕐 10:00 مساءً
             </div>
 
             <div class="teams">
 
                 <div class="team">
-                    <div class="team-icon">⚪</div>
+
+                    <div class="team-icon">
+                        ⚪
+                    </div>
+
                     ريال مدريد
+
                 </div>
 
                 <div class="vs">
@@ -212,8 +387,32 @@
                 </div>
 
                 <div class="team">
-                    <div class="team-icon">🔵🔴</div>
+
+                    <div class="team-icon">
+                        🔵🔴
+                    </div>
+
                     برشلونة
+
+                </div>
+
+            </div>
+
+            <div class="probabilities">
+
+                <div class="probability">
+                    ريال مدريد
+                    <strong>48%</strong>
+                </div>
+
+                <div class="probability">
+                    تعادل
+                    <strong>27%</strong>
+                </div>
+
+                <div class="probability">
+                    برشلونة
+                    <strong>25%</strong>
                 </div>
 
             </div>
@@ -240,17 +439,130 @@
 
             </div>
 
-            <button
-                class="predict-btn"
-                onclick="savePrediction()">
-                حفظ التوقع
-            </button>
+            <div class="buttons">
+
+                <button
+                    class="predict-btn"
+                    onclick="savePrediction()">
+                    💾 حفظ التوقع
+                </button>
+
+                <button
+                    class="smart-btn"
+                    onclick="smartPrediction()">
+                    🔮 توقع ذكي
+                </button>
+
+            </div>
 
             <div id="message" class="message"></div>
 
         </div>
 
+
+        <!-- المباراة الثانية -->
+
+        <div class="match-card" data-teams="مانشستر سيتي ليفربول">
+
+            <div class="league">
+                🏆 الدوري الإنجليزي
+            </div>
+
+            <div class="match-time">
+                🕐 08:30 مساءً
+            </div>
+
+            <div class="teams">
+
+                <div class="team">
+
+                    <div class="team-icon">
+                        🔵
+                    </div>
+
+                    مانشستر سيتي
+
+                </div>
+
+                <div class="vs">
+                    VS
+                </div>
+
+                <div class="team">
+
+                    <div class="team-icon">
+                        🔴
+                    </div>
+
+                    ليفربول
+
+                </div>
+
+            </div>
+
+            <div class="probabilities">
+
+                <div class="probability">
+                    مانشستر سيتي
+                    <strong>46%</strong>
+                </div>
+
+                <div class="probability">
+                    تعادل
+                    <strong>28%</strong>
+                </div>
+
+                <div class="probability">
+                    ليفربول
+                    <strong>26%</strong>
+                </div>
+
+            </div>
+
+            <div class="score-box">
+
+                <input
+                    type="number"
+                    id="cityScore"
+                    min="0"
+                    max="20"
+                    placeholder="0"
+                >
+
+                <span>-</span>
+
+                <input
+                    type="number"
+                    id="liverpoolScore"
+                    min="0"
+                    max="20"
+                    placeholder="0"
+                >
+
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    class="predict-btn"
+                    onclick="saveSecondPrediction()">
+                    💾 حفظ التوقع
+                </button>
+
+                <button
+                    class="smart-btn"
+                    onclick="smartSecondPrediction()">
+                    🔮 توقع ذكي
+                </button>
+
+            </div>
+
+            <div id="message2" class="message"></div>
+
+        </div>
+
     </div>
+
 
     <div class="section-title">
         <h2>🏆 ترتيب المتسابقين</h2>
@@ -261,11 +573,13 @@
         <table>
 
             <thead>
+
                 <tr>
                     <th>المركز</th>
                     <th>العضو</th>
                     <th>النقاط</th>
                 </tr>
+
             </thead>
 
             <tbody>
@@ -288,6 +602,12 @@
                     <td>7</td>
                 </tr>
 
+                <tr>
+                    <td>4</td>
+                    <td>هلال</td>
+                    <td>5</td>
+                </tr>
+
             </tbody>
 
         </table>
@@ -303,6 +623,8 @@
 
 <script>
 
+/* حفظ توقع ريال مدريد وبرشلونة */
+
 function savePrediction() {
 
     const real = document.getElementById("realScore").value;
@@ -312,7 +634,7 @@ function savePrediction() {
     if (real === "" || barca === "") {
 
         message.style.color = "#d93025";
-        message.innerText = "⚠️ أدخل نتيجة التوقع أولاً";
+        message.innerText = "⚠️ أدخل النتيجة أولاً";
 
         return;
     }
@@ -322,7 +644,7 @@ function savePrediction() {
         real + " - " + barca
     );
 
-    message.style.color = "#16803c";
+    message.className = "message saved";
 
     message.innerText =
         "✅ تم حفظ توقعك: ريال مدريد " +
@@ -330,6 +652,129 @@ function savePrediction() {
         " - " +
         barca +
         " برشلونة";
+}
+
+
+/* توقع ذكي للمباراة الأولى */
+
+function smartPrediction() {
+
+    const real = document.getElementById("realScore");
+    const barca = document.getElementById("barcaScore");
+    const message = document.getElementById("message");
+
+    real.value = 2;
+    barca.value = 1;
+
+    message.className = "message saved";
+
+    message.innerText =
+        "🔮 التوقع الذكي: ريال مدريد 2 - 1 برشلونة";
+}
+
+
+/* حفظ توقع مانشستر سيتي وليفربول */
+
+function saveSecondPrediction() {
+
+    const city = document.getElementById("cityScore").value;
+    const liverpool = document.getElementById("liverpoolScore").value;
+    const message = document.getElementById("message2");
+
+    if (city === "" || liverpool === "") {
+
+        message.style.color = "#d93025";
+        message.innerText = "⚠️ أدخل النتيجة أولاً";
+
+        return;
+    }
+
+    localStorage.setItem(
+        "cityLiverpool",
+        city + " - " + liverpool
+    );
+
+    message.className = "message saved";
+
+    message.innerText =
+        "✅ تم حفظ توقعك: مانشستر سيتي " +
+        city +
+        " - " +
+        liverpool +
+        " ليفربول";
+}
+
+
+/* توقع ذكي للمباراة الثانية */
+
+function smartSecondPrediction() {
+
+    const city = document.getElementById("cityScore");
+    const liverpool = document.getElementById("liverpoolScore");
+    const message = document.getElementById("message2");
+
+    city.value = 2;
+    liverpool.value = 2;
+
+    message.className = "message saved";
+
+    message.innerText =
+        "🔮 التوقع الذكي: مانشستر سيتي 2 - 2 ليفربول";
+}
+
+
+/* البحث عن فريق */
+
+function searchMatches() {
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    const matches =
+        document.querySelectorAll(".match-card");
+
+    matches.forEach(function(match) {
+
+        const teams =
+            match.dataset.teams.toLowerCase();
+
+        if (teams.includes(search)) {
+            match.style.display = "block";
+        } else {
+            match.style.display = "none";
+        }
+
+    });
+}
+
+
+/* الوضع الليلي */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+
+        localStorage.setItem("darkMode", "on");
+
+    } else {
+
+        localStorage.setItem("darkMode", "off");
+
+    }
+
+}
+
+
+/* تشغيل الوضع الليلي المحفوظ */
+
+if (localStorage.getItem("darkMode") === "on") {
+
+    document.body.classList.add("dark");
+
 }
 
 </script>
