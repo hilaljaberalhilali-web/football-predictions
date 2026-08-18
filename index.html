@@ -3,65 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>توقعات مباريات كرة القدم</title>
+
+    <title>توقعات كرة القدم</title>
+
     <style>
-        body { font-family: Tahoma, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h1, h2 { text-align: center; color: #1e3c72; }
-        .match-card { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
-        input[type="text"], input[type="number"] { padding: 5px; width: 50px; text-align: center; }
-        button { background: #28a745; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
-        button:hover { background: #218838; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
-        th { background-color: #1e3c72; color: white; }
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #eef2f7;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0b3d91, #1769d1);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            opacity: .9;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 850px;
+            margin: 20px auto;
+        }
+
+        .section-title {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .section-title h2 {
+            margin: 0;
+            color: #0b3d91;
+            font-size: 20px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .league {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .team {
+            width: 35%;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .team-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #f0f3f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 25px;
+        }
+
+        .vs {
+            color: #777;
+            font-weight: bold;
+        }
+
+        .score-box {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .score-box input {
+            width: 55px;
+            height: 45px;
+            border: 2px solid #d8dee8;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .score-box span {
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #0b3d91;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .predict-btn:hover {
+            background: #082d6b;
+        }
+
+        .message {
+            margin-top: 12px;
+            text-align: center;
+            color: #16803c;
+            font-weight: bold;
+        }
+
+        .leaderboard {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0b3d91;
+            color: white;
+            padding: 13px;
+        }
+
+        td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            font-size: 13px;
+        }
     </style>
 </head>
+
 <body>
 
+<header>
+    <h1>⚽ توقعات كرة القدم</h1>
+    <p>توقع نتائج مبارياتك المفضلة</p>
+</header>
+
 <div class="container">
-    <h1>مجموعة توقعات كرة القدم</h1>
-    
-    <h2>مباريات اليوم (الخمس مواجهات)</h2>
-    <div id="matches-container">
-        <!-- المباراة الأولى -->
-        <div class="match-card">
-            <span>ريال مدريد ضد برشلونة</span>
-            <div>
-                <input type="number" placeholder="0" id="m1_t1"> - <input type="number" placeholder="0" id="m1_t2">
-            </div>
-            <button onclick="savePrediction('ريال مدريد vs برشلونة')">إرسال التوقع</button>
-        </div>
+
+    <div class="section-title">
+        <h2>🔥 مباريات اليوم</h2>
     </div>
 
-    <h2>جدول ترتيب الأعضاء والنقاط</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>المركز</th>
-                <th>اسم العضو</th>
-                <th>النقاط</th>
-            </tr>
-        </thead>
-        <tbody id="leaderboard">
-            <tr>
-                <td>1</td>
-                <td>أحمد (مثال)</td>
-                <td>12</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>محمد (مثال)</td>
-                <td>9</td>
-            </tr>
-        </tbody>
-    </table>
+    <div id="matches-container">
+
+        <!-- المباراة الأولى -->
+        <div class="match-card">
+
+            <div class="league">
+                🏆 مباراة تجريبية
+            </div>
+
+            <div class="teams">
+
+                <div class="team">
+                    <div class="team-icon">⚪</div>
+                    ريال مدريد
+                </div>
+
+                <div class="vs">
+                    VS
+                </div>
+
+                <div class="team">
+                    <div class="team-icon">🔵🔴</div>
+                    برشلونة
+                </div>
+
+            </div>
+
+            <div class="score-box">
+
+                <input
+                    type="number"
+                    id="realScore"
+                    min="0"
+                    max="20"
+                    placeholder="0"
+                >
+
+                <span>-</span>
+
+                <input
+                    type="number"
+                    id="barcaScore"
+                    min="0"
+                    max="20"
+                    placeholder="0"
+                >
+
+            </div>
+
+            <button
+                class="predict-btn"
+                onclick="savePrediction()">
+                حفظ التوقع
+            </button>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        <h2>🏆 ترتيب المتسابقين</h2>
+    </div>
+
+    <div class="leaderboard">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>المركز</th>
+                    <th>العضو</th>
+                    <th>النقاط</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>🥇 1</td>
+                    <td>أحمد</td>
+                    <td>12</td>
+                </tr>
+
+                <tr>
+                    <td>🥈 2</td>
+                    <td>محمد</td>
+                    <td>9</td>
+                </tr>
+
+                <tr>
+                    <td>🥉 3</td>
+                    <td>علي</td>
+                    <td>7</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 </div>
 
+<footer>
+    © 2026 توقعات كرة القدم
+</footer>
+
+
 <script>
-    function savePrediction(matchName) {
-        alert("تم حفظ توقعك بنجاح للمباراة: " + matchName);
+
+function savePrediction() {
+
+    const real = document.getElementById("realScore").value;
+    const barca = document.getElementById("barcaScore").value;
+    const message = document.getElementById("message");
+
+    if (real === "" || barca === "") {
+
+        message.style.color = "#d93025";
+        message.innerText = "⚠️ أدخل نتيجة التوقع أولاً";
+
+        return;
     }
+
+    localStorage.setItem(
+        "realMadridBarcelona",
+        real + " - " + barca
+    );
+
+    message.style.color = "#16803c";
+
+    message.innerText =
+        "✅ تم حفظ توقعك: ريال مدريد " +
+        real +
+        " - " +
+        barca +
+        " برشلونة";
+}
+
 </script>
 
 </body>
