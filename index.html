@@ -3,120 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>توقعات كرة القدم</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>توقعات كرة القدم العالمي</title>
+    <style>
+        body { font-family: Tahoma, Arial, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 15px; }
+        .container { max-width: 520px; margin: auto; }
+        header { text-align: center; background: linear-gradient(135deg, #1e293b, #0f172a); padding: 18px 15px; border-radius: 14px; border-bottom: 3px solid #22c55e; margin-bottom: 15px; }
+        h1 { margin: 0; font-size: 21px; color: #22c55e; }
+        .subtitle { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+        .tabs { display: flex; gap: 6px; margin-bottom: 15px; }
+        .tab { flex: 1; padding: 10px; background: #1e293b; border: none; color: #e2e8f0; border-radius: 9px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .tab.active { background: #22c55e; color: #0b1120; }
+        .card { background: #1e293b; padding: 16px; border-radius: 14px; margin-bottom: 15px; }
+        label { display: block; font-size: 14px; color: #cbd5e1; margin-top: 4px; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px; border-radius: 9px; border: 1px solid #334155; background: #0b1120; color: #fff; box-sizing: border-box; font-size: 15px; }
+        .match-row { display: flex; align-items: center; justify-content: space-between; background: #0b1120; padding: 10px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #1e293b; }
+        .team { width: 35%; text-align: center; font-weight: bold; font-size: 14px; }
+        .scores { display: flex; gap: 5px; align-items: center; }
+        .scores input { width: 46px; text-align: center; margin: 0; padding: 8px 2px; font-size: 16px; font-weight: bold; }
+        button.btn { width: 100%; padding: 12px; background: #22c55e; color: #0b1120; border: none; border-radius: 9px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+        button.btn-wa { background: #25D366; color: #fff; }
+        button.btn-sec { background: #334155; color: #fff; font-size: 14px; }
+        button.btn-danger { background: #ef4444; color: #fff; padding: 5px 10px; width: auto; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: center; border-bottom: 1px solid #334155; font-size: 14px; }
+        th { background: #0b1120; color: #22c55e; }
+        .hidden { display: none; }
+    </style>
 </head>
-
 <body>
 
-<header>
-    <h1>⚽ توقعات كرة القدم</h1>
-    <p>مباريات اليوم وتوقع النتائج</p>
-</header>
+<div class="container">
+    <header>
+        <h1>🌍 توقعات كرة القدم العالمي</h1>
+        <div class="subtitle">منصة التوقعات والترتيب المباشر</div>
+    </header>
 
-<nav class="top-bar">
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('predict', this)">التوقعات</button>
+        <button class="tab" onclick="showTab('standings', this)">الترتيب</button>
+        <button class="tab" onclick="showTab('admin', this)">الإدارة 🔒</button>
+    </div>
 
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="🔍 ابحث عن فريق..."
-    >
+    <!-- قسم التوقعات -->
+    <div id="predict" class="card">
+        <label>اختر اسم المشارك:</label>
+        <select id="playerSelect"></select>
 
-    <button id="darkModeBtn" type="button">
-        🌙
-    </button>
+        <div id="matchesList"></div>
 
-</nav>
+        <button class="btn btn-wa" onclick="sendToWhatsApp()">📲 إرسال التوقعات للواتساب</button>
+        <button class="btn btn-sec" onclick="copyPrediction()">📋 نسخ نص التوقعات</button>
+    </div>
 
-<main>
+    <!-- قسم الترتيب -->
+    <div id="standings" class="card hidden">
+        <h3 style="margin-top:0; color:#22c55e;">🏆 جدول ترتيب المتصدرين</h3>
+        <table>
+            <thead>
+                <tr><th>#</th><th>المشارك</th><th>النقاط</th></tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+        </table>
+        <button class="btn btn-wa" style="margin-top:15px;" onclick="shareStandings()">📲 مشاركة الترتيب في الواتساب</button>
+    </div>
 
-    <section class="title-section">
-
-        <div>
-            <h2>🔥 مباريات اليوم</h2>
-            <p id="todayDate">جاري تحميل التاريخ...</p>
+    <!-- لوحة الإدارة -->
+    <div id="admin" class="card hidden">
+        <div id="adminLogin">
+            <label>أدخل الرقم السري للإدارة:</label>
+            <input type="password" id="adminPass" placeholder="الرمز الافتراضي: 1234">
+            <button class="btn" onclick="loginAdmin()">دخول لوحة الإدارة</button>
         </div>
 
-        <button id="refreshBtn" type="button">
-            🔄 تحديث
-        </button>
+        <div id="adminPanel" class="hidden">
+            <h3 style="color:#22c55e; margin-top:0;">1. إضافة مشارك جديد</h3>
+            <div style="display:flex; gap:6px;">
+                <input type="text" id="newPlayerName" placeholder="اسم المشارك">
+                <button class="btn" style="width:auto; margin:6px 0 12px; padding:0 16px;" onclick="addPlayer()">إضافة</button>
+            </div>
+            <div id="adminPlayersList"></div>
 
-    </section>
+            <hr style="border-color:#334155; margin:20px 0;">
 
+            <h3 style="color:#22c55e;">2. إضافة مباراة عالمية</h3>
+            <input type="text" id="team1" placeholder="الفريق الأول (مثال: ريال مدريد)">
+            <input type="text" id="team2" placeholder="الفريق الثاني (مثال: مانشستر سيتي)">
+            <button class="btn" onclick="addMatch()">إضافة المباراة</button>
+            <div id="adminMatchesList" style="margin-top:10px;"></div>
 
-    <div id="loading" class="loading">
-        ⚽ جاري تحميل المباريات...
+            <hr style="border-color:#334155; margin:20px 0;">
+
+            <h3 style="color:#22c55e;">3. إضافة / تعديل النقاط</h3>
+            <select id="pointsPlayerSelect"></select>
+            <input type="number" id="pointsToAdd" placeholder="عدد النقاط (مثال: 3)">
+            <button class="btn" onclick="addPoints()">تحديث النقاط</button>
+
+            <hr style="border-color:#334155; margin:20px 0;">
+
+            <h3 style="color:#22c55e;">4. نسخ احتياطي واستعادة</h3>
+            <button class="btn btn-sec" onclick="exportBackup()">📤 تصدير نسخة احتياطية للواتساب</button>
+            <textarea id="backupBox" rows="3" placeholder="الصق كود النسخ الاحتياطي هنا للاستعادة..."></textarea>
+            <button class="btn btn-sec" onclick="importBackup()">📥 استعادة البيانات</button>
+        </div>
     </div>
+</div>
 
+<script>
+    let data = JSON.parse(localStorage.getItem('world_football_predictions_v1')) || {
+        players: [
+            { name: 'هلال الهلالي', points: 0 }
+        ],
+        matches: [
+            { id: 1, t1: 'ريال مدريد', t2: 'مانشستر سيتي' }
+        ]
+    };
 
-    <div id="errorMessage" class="error" style="display:none;">
-        ⚠️ حدث خطأ أثناء تحميل المباريات
-    </div>
+    function saveData() {
+        localStorage.setItem('world_football_predictions_v1', JSON.stringify(data));
+        renderAll();
+    }
 
+    function showTab(tabId, btn) {
+        document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.remove('hidden');
+        btn.classList.add('active');
+    }
 
-    <div id="emptyMessage" class="empty" style="display:none;">
-        ⚽ لا توجد مباريات اليوم
-    </div>
+    function loginAdmin() {
+        if (document.getElementById('adminPass').value === '1234') {
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+        } else {
+            alert('الرمز السري غير صحيح');
+        }
+    }
 
+    function addPlayer() {
+        const name = document.getElementById('newPlayerName').value.trim();
+        if (name) {
+            data.players.push({ name, points: 0 });
+            document.getElementById('newPlayerName').value = '';
+            saveData();
+        }
+    }
 
-    <section id="matchesContainer">
+    function deletePlayer(i) {
+        if (confirm('هل تريد حذف هذا المشارك؟')) {
+            data.players.splice(i, 1);
+            saveData();
+        }
+    }
 
-        <!-- المباريات ستظهر هنا تلقائيًا -->
+    function addMatch() {
+        const t1 = document.getElementById('team1').value.trim();
+        const t2 = document.getElementById('team2').value.trim();
+        if (t1 && t2) {
+            data.matches.push({ id: Date.now(), t1, t2 });
+            document.getElementById('team1').value = '';
+            document.getElementById('team2').value = '';
+            saveData();
+        }
+    }
 
-    </section>
+    function deleteMatch(i) {
+        data.matches.splice(i, 1);
+        saveData();
+    }
 
+    function addPoints() {
+        const idx = document.getElementById('pointsPlayerSelect').value;
+        const pts = parseInt(document.getElementById('pointsToAdd').value);
+        if (!isNaN(pts) && data.players[idx]) {
+            data.players[idx].points += pts;
+            document.getElementById('pointsToAdd').value = '';
+            saveData();
+            alert('تم تحديث النقاط بنجاح');
+        }
+    }
 
-    <section class="leaderboard">
+    function renderAll() {
+        const pSelect = document.getElementById('playerSelect');
+        const ptsSelect = document.getElementById('pointsPlayerSelect');
+        const adminPList = document.getElementById('adminPlayersList');
+        pSelect.innerHTML = '';
+        ptsSelect.innerHTML = '';
+        adminPList.innerHTML = '';
 
-        <h2>🏆 ترتيب المتسابقين</h2>
+        data.players.forEach((p, i) => {
+            pSelect.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+            ptsSelect.innerHTML += `<option value="${i}">${p.name} (${p.points} نقطة)</option>`;
+            adminPList.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #334155;">
+                <span>${p.name} (${p.points} نقطة)</span>
+                <button class="btn-danger" onclick="deletePlayer(${i})">حذف</button>
+            </div>`;
+        });
 
-        <table>
+        const mList = document.getElementById('matchesList');
+        const adminMList = document.getElementById('adminMatchesList');
+        mList.innerHTML = '';
+        adminMList.innerHTML = '';
 
-            <thead>
-                <tr>
-                    <th>المركز</th>
-                    <th>العضو</th>
-                    <th>النقاط</th>
-                </tr>
-            </thead>
+        if (data.matches.length === 0) {
+            mList.innerHTML = '<p style="text-align:center; color:#94a3b8; font-size:13px;">لا توجد مباريات مضافة حالياً.</p>';
+        }
 
-            <tbody id="leaderboardBody">
+        data.matches.forEach((m, i) => {
+            mList.innerHTML += `
+                <div class="match-row">
+                    <div class="team">${m.t1}</div>
+                    <div class="scores">
+                        <input type="number" id="s1_${i}" min="0" placeholder="0">
+                        <span>-</span>
+                        <input type="number" id="s2_${i}" min="0" placeholder="0">
+                    </div>
+                    <div class="team">${m.t2}</div>
+                </div>`;
+            adminMList.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #334155;">
+                <span>${m.t1} × ${m.t2}</span>
+                <button class="btn-danger" onclick="deleteMatch(${i})">حذف</button>
+            </div>`;
+        });
 
-                <tr>
-                    <td>🥇 1</td>
-                    <td>أحمد</td>
-                    <td>12</td>
-                </tr>
+        const sorted = [...data.players].sort((a, b) => b.points - a.points);
+        const sBody = document.getElementById('standingsBody');
+        sBody.innerHTML = '';
+        sorted.forEach((p, i) => {
+            sBody.innerHTML += `<tr><td>${i + 1}</td><td>${p.name}</td><td><strong>${p.points}</strong></td></tr>`;
+        });
+    }
 
-                <tr>
-                    <td>🥈 2</td>
-                    <td>محمد</td>
-                    <td>9</td>
-                </tr>
+    function buildPredictionText() {
+        const player = document.getElementById('playerSelect').value;
+        let msg = `🌍 *توقعات كرة القدم العالمي*\n👤 المشارك: *${player}*\n------------------\n`;
+        data.matches.forEach((m, i) => {
+            const s1 = document.getElementById(`s1_${i}`)?.value || '0';
+            const s2 = document.getElementById(`s2_${i}`)?.value || '0';
+            msg += `⚽ ${m.t1} (${s1}) - (${s2}) ${m.t2}\n`;
+        });
+        return msg;
+    }
 
-                <tr>
-                    <td>🥉 3</td>
-                    <td>علي</td>
-                    <td>7</td>
-                </tr>
+    function sendToWhatsApp() {
+        window.open(`https://wa.me/?text=${encodeURIComponent(buildPredictionText())}`, '_blank');
+    }
 
-            </tbody>
+    function copyPrediction() {
+        navigator.clipboard.writeText(buildPredictionText());
+        alert('تم نسخ نص التوقعات');
+    }
 
-        </table>
+    function shareStandings() {
+        const sorted = [...data.players].sort((a, b) => b.points - a.points);
+        let msg = `🏆 *ترتيب توقعات كرة القدم العالمي*\n------------------\n`;
+        sorted.forEach((p, i) => {
+            msg += `${i + 1}. ${p.name} ⬅️ *${p.points} نقطة*\n`;
+        });
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
 
-    </section>
+    function exportBackup() {
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        window.open(`https://wa.me/?text=${encodeURIComponent('نسخة احتياطية:\n' + encoded)}`, '_blank');
+    }
 
-</main>
+    function importBackup() {
+        try {
+            const raw = document.getElementById('backupBox').value.trim();
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+            if (decoded.players && decoded.matches) {
+                data = decoded;
+                saveData();
+                alert('تمت الاستعادة بنجاح');
+            }
+        } catch (e) {
+            alert('كود النسخ الاحتياطي غير صحيح');
+        }
+    }
 
-
-<footer>
-    © 2026 توقعات كرة القدم
-</footer>
-
-
-<script src="script.js"></script>
-
+    renderAll();
+</script>
 </body>
 </html>
